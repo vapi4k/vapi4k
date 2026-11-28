@@ -9,16 +9,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Bump dependencies: Ktor `3.6.0 → 3.6.1`, kotlinx-serialization `1.11.0 → 1.13.0`, common-utils
-  `5.1.1 → 5.2.0`, kotlin-logging `8.0.4 → 8.0.7`, logback `1.6.5 → 1.6.6`, Micrometer `1.17.1 → 1.17.2`, Exposed
-  `1.5.1 → 1.6.1`, Flyway `13.10.0 → 13.12.1`, Kotest `6.2.5 → 6.2.7`, Testcontainers `1.21.4 → 2.0.5`
+  `5.1.1 → 5.2.0`, kotlin-logging `8.0.4 → 8.0.7`, logback `1.6.5 → 1.6.8`, Micrometer `1.17.1 → 1.18.0`, Exposed
+  `1.5.1 → 1.6.1`, Flyway `13.10.0 → 13.13.0`, Kotest `6.2.5 → 6.2.7`, Testcontainers `1.21.4 → 2.0.5`
+- Micrometer is an `api` dependency, so consumers now get `micrometer-core` 1.18.0, one minor version ahead of the
+  1.17.1 that Ktor 3.6.1's `ktor-server-metrics-micrometer` is built against (#82)
 - Bump build tooling: Gradle `9.8.1 → 9.9.1`, Dokka `2.2.0 → 2.3.0`, pambrose gradle-plugins `1.1.7 → 1.1.9`,
   ben-manes versions plugin `0.66.0 → 0.67.0`
 - Move the `vapi4k-dbms` tests to Testcontainers 2: the `org.testcontainers:testcontainers-postgresql` artifact
   replaces `org.testcontainers:postgresql`, and `PostgreSQLContainer` moves to `org.testcontainers.postgresql`. The
   build no longer sets `DOCKER_API_VERSION` and `-Dapi.version=1.44` for Docker Desktop, because Testcontainers 2 tries
   Docker API 1.44 before falling back to 1.32 (#69)
-- Upgrade the workflows' actions: setup-java v6.2.0, setup-gradle v6.4.1, upload-artifact v7.0.2,
-  download-artifact v8.0.2, zizmor-action v0.8.1 (#65, #66, #70, #73)
+- Upgrade the workflows' actions: setup-java v6.3.0, setup-gradle v6.4.1, upload-artifact v7.0.2,
+  download-artifact v8.0.2, zizmor-action v0.8.1 (#65, #66, #70, #73, #81). setup-java v6.3.0 no longer registers
+  the Java problem matcher by default, so the test job no longer adds compiler annotations to pull requests
 - `make publish-snapshot` and `make publish-maven-central` read the Maven Central user token from the macOS keychain
   entries `maven-central-username` and `maven-central-password` (account `maven-central`), and pass it only to the
   publishing command, so it no longer needs to sit in `~/.gradle/gradle.properties`. A new `_check-maven-central-env`
