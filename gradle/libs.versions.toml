@@ -2,7 +2,7 @@
 # Toolchain
 gradle-wrapper = "9.9.1"
 jvm = "17"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 # Build plugins
 config = "6.1.2"
@@ -14,9 +14,9 @@ maven-publish = "0.37.0"
 versions = "0.67.0"
 
 # Core libraries
-ktor = "3.6.1"
+ktor = "3.6.2"
 serialization = "1.13.0"
-utils = "5.3.0"
+utils = "5.5.0"
 
 # Logging
 logback = "1.6.8"
