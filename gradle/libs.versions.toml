@@ -6,7 +6,7 @@ kotlin = "2.5.0"
 
 # Build plugins
 config = "6.1.2"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.7"
 dokka = "2.3.0"
 gradle-plugins = "1.1.10"
 kover = "0.9.11"
