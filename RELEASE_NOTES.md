@@ -22,7 +22,8 @@ Notes collected for the next release. Fold them into its release notes when prep
 
 - Gradle `9.8.1 → 9.9.1`
 - Dokka `2.2.0 → 2.3.0`
-- pambrose gradle-plugins (kotlinter) `1.1.7 → 1.1.9`
+- kotlinter `5.7.0 → 6.0.0`. The build applies `org.jmailen.kotlinter` directly, with its reporters set in the root
+  build, instead of through the `com.pambrose.kotlinter` convention plugin.
 - ben-manes versions plugin `0.66.0 → 0.67.0`
 
 ### Tests

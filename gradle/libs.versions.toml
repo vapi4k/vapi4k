@@ -8,7 +8,7 @@ kotlin = "2.5.0"
 config = "6.1.2"
 detekt = "2.0.0-alpha.6"
 dokka = "2.3.0"
-gradle-plugins = "1.1.10"
+kotlinter = "6.0.0"
 kover = "0.9.11"
 maven-publish = "0.37.0"
 versions = "0.67.0"
@@ -95,8 +95,8 @@ dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 
 # Code quality
 detekt = { id = "dev.detekt", version.ref = "detekt" }
+kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
-pambrose-kotlinter = { id = "com.pambrose.kotlinter", version.ref = "gradle-plugins" }
 
 # Dependency updates
 ben-manes-versions = { id = "io.github.ben-manes.versions", version.ref = "versions" }

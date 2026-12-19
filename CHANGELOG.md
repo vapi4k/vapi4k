@@ -13,8 +13,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `1.5.1 → 1.6.1`, Flyway `13.10.0 → 13.13.0`, Kotest `6.2.5 → 6.2.7`, Testcontainers `1.21.4 → 2.0.5`
 - Micrometer is an `api` dependency, so consumers now get `micrometer-core` 1.18.0, one minor version ahead of the
   1.17.1 that Ktor 3.6.1's `ktor-server-metrics-micrometer` is built against (#82)
-- Bump build tooling: Gradle `9.8.1 → 9.9.1`, Dokka `2.2.0 → 2.3.0`, pambrose gradle-plugins `1.1.7 → 1.1.9`,
-  ben-manes versions plugin `0.66.0 → 0.67.0`
+- Bump build tooling: Gradle `9.8.1 → 9.9.1`, Dokka `2.2.0 → 2.3.0`, kotlinter `5.7.0 → 6.0.0`, ben-manes versions
+  plugin `0.66.0 → 0.67.0`
+- Apply the `org.jmailen.kotlinter` plugin directly, with its reporters set in the root build, instead of through the
+  `com.pambrose.kotlinter` convention plugin
 - Move the `vapi4k-dbms` tests to Testcontainers 2: the `org.testcontainers:testcontainers-postgresql` artifact
   replaces `org.testcontainers:postgresql`, and `PostgreSQLContainer` moves to `org.testcontainers.postgresql`. The
   build no longer sets `DOCKER_API_VERSION` and `-Dapi.version=1.44` for Docker Desktop, because Testcontainers 2 tries
