@@ -8,12 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Bump dependencies: Ktor `3.6.0 → 3.6.1`, kotlinx-serialization `1.11.0 → 1.13.0`, common-utils
-  `5.1.1 → 5.2.0`, kotlin-logging `8.0.4 → 8.0.7`, logback `1.6.5 → 1.6.8`, Micrometer `1.17.1 → 1.18.0`, Exposed
-  `1.5.1 → 1.6.1`, Flyway `13.10.0 → 13.13.0`, Kotest `6.2.5 → 6.2.7`, Testcontainers `1.21.4 → 2.0.5`
+- Upgrade to **Kotlin 2.5.0** (from 2.4.21). The published artifacts carry Kotlin 2.5 metadata, so projects that use
+  vapi4k need Kotlin 2.4 or newer (#86)
+- Bump dependencies: Ktor `3.6.0 → 3.6.2`, kotlinx-serialization `1.11.0 → 1.13.0`, common-utils
+  `5.1.1 → 5.5.0`, kotlin-logging `8.0.4 → 8.0.7`, logback `1.6.5 → 1.6.8`, Micrometer `1.17.1 → 1.18.0`, Exposed
+  `1.5.1 → 1.6.1`, PostgreSQL JDBC `42.7.14 → 42.7.15`, Flyway `13.10.0 → 13.13.0`, Kotest `6.2.5 → 6.2.7`,
+  Testcontainers `1.21.4 → 2.0.5`
 - Micrometer is an `api` dependency, so consumers now get `micrometer-core` 1.18.0, one minor version ahead of the
-  1.17.1 that Ktor 3.6.1's `ktor-server-metrics-micrometer` is built against (#82)
-- Bump build tooling: Gradle `9.8.1 → 9.9.1`, Dokka `2.2.0 → 2.3.0`, kotlinter `5.7.0 → 6.0.0`, ben-manes versions
+  1.17.1 that Ktor 3.6.2's `ktor-server-metrics-micrometer` is built against (#82)
+- PostgreSQL JDBC 42.7.15, which `vapi4k-dbms` ships as a runtime dependency, is a security release. It fixes SQL
+  injection through JDBC escapes and simple query mode, connections that fell back to no TLS or skipped certificate
+  checks, and denial of service from a hostile server; every fix affects 42.7.14 (#85)
+- Bump build tooling: Gradle `9.8.1 → 9.9.3`, Dokka `2.2.0 → 2.3.0`, kotlinter `5.7.0 → 6.0.0`, ben-manes versions
   plugin `0.66.0 → 0.67.0`
 - Apply the `org.jmailen.kotlinter` plugin directly, with its reporters set in the root build, instead of through the
   `com.pambrose.kotlinter` convention plugin
@@ -22,7 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   build no longer sets `DOCKER_API_VERSION` and `-Dapi.version=1.44` for Docker Desktop, because Testcontainers 2 tries
   Docker API 1.44 before falling back to 1.32 (#69)
 - Upgrade the workflows' actions: setup-java v6.3.0, setup-gradle v6.4.1, upload-artifact v7.0.2,
-  download-artifact v8.0.2, zizmor-action v0.8.1 (#65, #66, #70, #73, #81). setup-java v6.3.0 no longer registers
+  download-artifact v8.0.2, zizmor-action v0.9.2 (#65, #66, #70, #73, #81, #84). setup-java v6.3.0 no longer registers
   the Java problem matcher by default, so the test job no longer adds compiler annotations to pull requests
 - `make publish-snapshot` and `make publish-maven-central` read the Maven Central user token from the macOS keychain
   entries `maven-central-username` and `maven-central-password` (account `maven-central`), and pass it only to the

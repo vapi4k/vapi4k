@@ -6,21 +6,29 @@ Notes collected for the next release. Fold them into its release notes when prep
 
 ### Dependencies
 
-- Ktor `3.6.0 → 3.6.1`
+- Kotlin `2.4.21 → 2.5.0`. The published artifacts carry Kotlin 2.5 metadata, so your project needs Kotlin 2.4 or
+  newer to compile against vapi4k.
+- Ktor `3.6.0 → 3.6.2`
 - kotlinx-serialization `1.11.0 → 1.13.0`. `vapi4k-utils` exports it as an `api` dependency. 1.12.0 began wrapping
   exceptions thrown by serializers, and 1.13.0 reverted that, so exceptions reach your code as they did with 1.11.0.
-- common-utils `5.1.1 → 5.2.0`
+- common-utils `5.1.1 → 5.5.0`
 - kotlin-logging `8.0.4 → 8.0.7`
-- logback `1.6.5 → 1.6.6`
-- Micrometer `1.17.1 → 1.17.2`
+- logback `1.6.5 → 1.6.8`
+- Micrometer `1.17.1 → 1.18.0`. `vapi4k-core` and `vapi4k-dbms` export it as an `api` dependency, so your build gets
+  `micrometer-core` 1.18.0, one minor version ahead of the 1.17.1 that Ktor 3.6.2's `ktor-server-metrics-micrometer`
+  is built against.
 - Exposed `1.5.1 → 1.6.1`
-- Flyway `13.10.0 → 13.12.1`
+- PostgreSQL JDBC `42.7.14 → 42.7.15`, a [security release](https://github.com/pgjdbc/pgjdbc/releases/tag/REL42.7.15)
+  that `vapi4k-dbms` ships as a runtime dependency. It fixes SQL injection through JDBC escapes and simple query mode,
+  connections that fell back to no TLS or skipped certificate checks, and denial of service from a hostile server.
+  Every fix affects 42.7.14.
+- Flyway `13.10.0 → 13.13.0`
 - Kotest `6.2.5 → 6.2.7`
 - Testcontainers `1.21.4 → 2.0.5`
 
 ### Build tooling
 
-- Gradle `9.8.1 → 9.9.1`
+- Gradle `9.8.1 → 9.9.3`
 - Dokka `2.2.0 → 2.3.0`
 - kotlinter `5.7.0 → 6.0.0`. The build applies `org.jmailen.kotlinter` directly, with its reporters set in the root
   build, instead of through the `com.pambrose.kotlinter` convention plugin.
@@ -35,11 +43,14 @@ Notes collected for the next release. Fold them into its release notes when prep
 
 ### CI
 
-- Action upgrades: setup-java v6.2.0, setup-gradle v6.4.1, upload-artifact v7.0.2, download-artifact v8.0.2, and
-  zizmor-action v0.8.1. setup-gradle v6.4.1 is a security release for
+- Action upgrades: setup-java v6.3.0, setup-gradle v6.4.1, upload-artifact v7.0.2, download-artifact v8.0.2, and
+  zizmor-action v0.9.2. setup-gradle v6.4.1 is a security release for
   [GHSA-chpw-2mqm-95cc](https://github.com/gradle/actions/security/advisories/GHSA-chpw-2mqm-95cc), which affects the
   dependency graph's `download-and-submit` mode. The workflows here don't submit a dependency graph, so they were not
   exposed.
+- setup-java v6.3.0 no longer registers the Java problem matcher by default, so the test job no longer adds compiler
+  annotations to pull requests.
+- zizmor-action v0.9.2 runs zizmor 1.33.1. It finds nothing in the workflows.
 
 ### Build & Makefile
 
