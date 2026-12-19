@@ -1,39 +1,39 @@
 [versions]
 # Toolchain
-gradle-wrapper = "9.9.1"
+gradle-wrapper = "9.9.4"
 jvm = "17"
 kotlin = "2.5.0"
 
 # Build plugins
 config = "6.1.2"
 detekt = "2.0.0-alpha.6"
-dokka = "2.3.0"
-gradle-plugins = "1.1.10"
+dokka = "2.3.1"
+kotlinter = "6.0.0"
 kover = "0.9.11"
 maven-publish = "0.37.0"
 versions = "0.67.0"
 
 # Core libraries
-ktor = "3.6.2"
+ktor = "3.6.3"
 serialization = "1.13.0"
-utils = "5.5.0"
+utils = "6.0.0"
 
 # Logging
-logback = "1.6.8"
+logback = "1.6.10"
 logging = "8.0.7"
 
 # Metrics
-micrometer = "1.18.0"
+micrometer = "1.18.1"
 
 # Database
-exposed = "1.6.1"
-flyway = "13.13.0"
+exposed = "1.6.2"
+flyway = "13.15.0"
 hikari = "7.1.0"
 pgjdbc = "0.8.9"
 postgres = "42.7.15"
 
 # Testing
-kotest = "6.2.7"
+kotest = "6.3.0"
 testcontainers = "2.0.5"
 
 [libraries]
@@ -95,8 +95,8 @@ dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 
 # Code quality
 detekt = { id = "dev.detekt", version.ref = "detekt" }
+kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
-pambrose-kotlinter = { id = "com.pambrose.kotlinter", version.ref = "gradle-plugins" }
 
 # Dependency updates
 ben-manes-versions = { id = "io.github.ben-manes.versions", version.ref = "versions" }
