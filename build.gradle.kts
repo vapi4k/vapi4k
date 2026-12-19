@@ -8,6 +8,7 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import org.jmailen.gradle.kotlinter.KotlinterExtension
 
 plugins {
     alias(libs.plugins.jvm)
@@ -16,14 +17,14 @@ plugins {
     alias(libs.plugins.maven.publish) apply false
 
     alias(libs.plugins.ben.manes.versions)
-    alias(libs.plugins.pambrose.kotlinter) apply false
+    alias(libs.plugins.kotlinter) apply false
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.kover)
 }
 
 val jvmPluginId = libs.plugins.jvm.get().pluginId
 val dokkaPluginId = libs.plugins.dokka.get().pluginId
-val kotlinterPluginId = libs.plugins.pambrose.kotlinter.get().pluginId
+val kotlinterPluginId = libs.plugins.kotlinter.get().pluginId
 val mavenPublishPluginId = libs.plugins.maven.publish.get().pluginId
 val detektPluginId = libs.plugins.detekt.get().pluginId
 val koverPluginId = libs.plugins.kover.get().pluginId
@@ -39,9 +40,9 @@ allprojects {
 subprojects {
     apply {
         plugin("java-library")
-        plugin(kotlinterPluginId)
     }
 
+    configureKotlinter()
     configureKotlin()
     if (project.name != "vapi4k-snippets") {
         apply { plugin(dokkaPluginId) }
@@ -68,6 +69,14 @@ dependencies {
 
 tasks.withType<PublishToMavenRepository>().configureEach { enabled = false }
 tasks.withType<PublishToMavenLocal>().configureEach { enabled = false }
+
+fun Project.configureKotlinter() {
+    apply { plugin(kotlinterPluginId) }
+
+    extensions.configure<KotlinterExtension> {
+        reporters = arrayOf("checkstyle", "plain")
+    }
+}
 
 fun Project.configureKotlin() {
     apply {

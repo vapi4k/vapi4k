@@ -47,7 +47,8 @@ Global compiler opt-ins (configured in root `build.gradle.kts`, no per-file anno
 
 ## Quality Tooling
 
-- **kotlinter** (`com.pambrose.kotlinter` plugin) provides `lintKotlin` / `formatKotlin`.
+- **kotlinter** (`org.jmailen.kotlinter` plugin) provides `lintKotlin` / `formatKotlin` on all subprojects via
+  `Project.configureKotlinter()` in the root build, which sets the `checkstyle` and `plain` reporters.
 - **detekt** (2.x, applied via the `dev.detekt` plugin) runs on all publishable subprojects (`vapi4k-core`,
   `vapi4k-dbms`, `vapi4k-utils`) via `Project.configureDetekt()` in the root build. `ignoreFailures = false`, so
   any finding fails the build. The rule config at `config/detekt/detekt.yml` is **overrides-only**: it sets
