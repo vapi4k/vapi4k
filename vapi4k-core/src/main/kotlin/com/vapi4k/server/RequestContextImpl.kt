@@ -45,5 +45,5 @@ class RequestContextImpl(
   override fun hasStatusUpdateError(): Boolean = request.hasStatusUpdateError()
 
   override fun toString(): String =
-    "ResponseContext:\nRequestType: ${serverRequestType}\nSessionId: $sessionId\nResponse:\n${request.toJsonString()}"
+    "RequestContext:\nRequestType: ${serverRequestType}\nSessionId: $sessionId\nRequest:\n${request.toJsonString()}"
 }

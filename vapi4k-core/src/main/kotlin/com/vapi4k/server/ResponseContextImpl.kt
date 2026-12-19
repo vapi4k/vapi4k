@@ -33,5 +33,5 @@ class ResponseContextImpl(
     get() = requestContext.request.serverRequestType
 
   override fun toString(): String =
-    "RequestContext:\nRequestType: ${serverRequestType}\nSession ID: ${requestContext.sessionId}\nElapsed: $elapsedTime\nResponse:\n${response.toJsonString()}"
+    "ResponseContext:\nRequestType: ${serverRequestType}\nSession ID: ${requestContext.sessionId}\nElapsed: $elapsedTime\nResponse:\n${response.toJsonString()}"
 }
