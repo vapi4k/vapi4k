@@ -8,28 +8,31 @@ Notes collected for the next release. Fold them into its release notes when prep
 
 - Kotlin `2.4.21 → 2.5.0`. The published artifacts carry Kotlin 2.5 metadata, so your project needs Kotlin 2.4 or
   newer to compile against vapi4k.
-- Ktor `3.6.0 → 3.6.2`
+- Ktor `3.6.0 → 3.6.3`
 - kotlinx-serialization `1.11.0 → 1.13.0`. `vapi4k-utils` exports it as an `api` dependency. 1.12.0 began wrapping
   exceptions thrown by serializers, and 1.13.0 reverted that, so exceptions reach your code as they did with 1.11.0.
-- common-utils `5.1.1 → 5.5.0`
+- common-utils `5.1.1 → 6.0.0`, a [major release](https://github.com/pambrose/common-utils/releases/tag/6.0.0).
+  `vapi4k-utils` exports its `json-utils` as an `api` dependency, so your build gets 6.0.0 too. It is not binary
+  compatible with 5.x: recompile any code, and upgrade any library, that was compiled against common-utils 5.x.
+  `json-utils` removes only the `JsonElementUtils` object, and `parseJson()` errors no longer quote the input.
 - kotlin-logging `8.0.4 → 8.0.7`
-- logback `1.6.5 → 1.6.8`
-- Micrometer `1.17.1 → 1.18.0`. `vapi4k-core` and `vapi4k-dbms` export it as an `api` dependency, so your build gets
-  `micrometer-core` 1.18.0, one minor version ahead of the 1.17.1 that Ktor 3.6.2's `ktor-server-metrics-micrometer`
+- logback `1.6.5 → 1.6.10`
+- Micrometer `1.17.1 → 1.18.1`. `vapi4k-core` and `vapi4k-dbms` export it as an `api` dependency, so your build gets
+  `micrometer-core` 1.18.1, one minor version ahead of the 1.17.2 that Ktor 3.6.3's `ktor-server-metrics-micrometer`
   is built against.
-- Exposed `1.5.1 → 1.6.1`
+- Exposed `1.5.1 → 1.6.2`
 - PostgreSQL JDBC `42.7.14 → 42.7.15`, a [security release](https://github.com/pgjdbc/pgjdbc/releases/tag/REL42.7.15)
   that `vapi4k-dbms` ships as a runtime dependency. It fixes SQL injection through JDBC escapes and simple query mode,
   connections that fell back to no TLS or skipped certificate checks, and denial of service from a hostile server.
   Every fix affects 42.7.14.
-- Flyway `13.10.0 → 13.13.0`
-- Kotest `6.2.5 → 6.2.7`
+- Flyway `13.10.0 → 13.15.0`
+- Kotest `6.2.5 → 6.3.0`
 - Testcontainers `1.21.4 → 2.0.5`
 
 ### Build tooling
 
-- Gradle `9.8.1 → 9.9.3`
-- Dokka `2.2.0 → 2.3.0`
+- Gradle `9.8.1 → 9.9.4`
+- Dokka `2.2.0 → 2.3.1`
 - kotlinter `5.7.0 → 6.0.0`. The build applies `org.jmailen.kotlinter` directly, with its reporters set in the root
   build, instead of through the `com.pambrose.kotlinter` convention plugin.
 - ben-manes versions plugin `0.66.0 → 0.67.0`
