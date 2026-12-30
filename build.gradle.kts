@@ -20,6 +20,8 @@ plugins {
     alias(libs.plugins.kotlinter) apply false
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.kover)
+    // Applied to the root project only: it checks every module (`make advisories`)
+    alias(libs.plugins.pambrose.advisories)
 }
 
 val jvmPluginId = libs.plugins.jvm.get().pluginId
