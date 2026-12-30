@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `make advisories` checks the libraries vapi4k ships against GitHub's advisory database and the security advisories in
+  each library's own GitHub repository, which the database can lack. It runs the `com.pambrose.advisories` 1.3.0 Gradle
+  plugin. `make publish-maven-central` runs it before it publishes, and a new Advisories workflow every Monday
+
 ### Changed
 
 - Upgrade to **Kotlin 2.5.0** (from 2.4.21). The published artifacts carry Kotlin 2.5 metadata, so projects that use

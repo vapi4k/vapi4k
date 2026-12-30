@@ -1,5 +1,5 @@
 .PHONY: default help stop clean build build-tests cont-build tests \
-	lint format detekt zizmor depends \
+	lint format detekt zizmor advisories depends \
 	versions versions-all refresh updatedocs kdocs \
 	publish-local publish-local-snapshot \
 	publish-snapshot publish-maven-central upgrade-wrapper \
@@ -64,6 +64,12 @@ detekt: ## Run detekt static analysis
 zizmor: ## Audit GitHub Actions workflows with zizmor
 	zizmor .
 
+# The libraries every module ships, against GitHub's advisory database and the security advisories each library's own
+# project has published, which the database, and so Dependabot, can lack. It fails when one applies. The
+# com.pambrose.advisories Gradle plugin does the work, through gh, which has to be logged in (or GH_TOKEN set).
+advisories: ## Check the shipped libraries against their projects' security advisories
+	$(GRADLE) advisories
+
 depends: ## Show project dependency tree
 	$(GRADLE) dependencies
 
@@ -95,7 +101,8 @@ publish-local-snapshot: _require-version ## Publish -SNAPSHOT artifacts to ~/.m2
 publish-snapshot: _require-version _check-gpg-env _check-maven-central-env ## Publish -SNAPSHOT artifacts to Maven Central
 	$(GPG_ENV) $(MAVEN_CENTRAL_ENV) $(GRADLE) -PoverrideVersion=$(VERSION)-SNAPSHOT publishToMavenCentral
 
-publish-maven-central: _require-version _check-gpg-env _check-maven-central-env ## Publish and release to Maven Central
+# A release can't be taken back, so it stops when a security advisory covers a library the modules ship.
+publish-maven-central: _require-version _check-gpg-env _check-maven-central-env advisories ## Publish and release to Maven Central
 	$(GPG_ENV) $(MAVEN_CENTRAL_ENV) $(GRADLE) publishAndReleaseToMavenCentral
 
 # Gradle's documented upgrade procedure: the first run rewrites

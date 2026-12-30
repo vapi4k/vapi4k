@@ -74,6 +74,13 @@ Global compiler opt-ins (configured in root `build.gradle.kts`, no per-file anno
   Security → Code scanning, so findings show there rather than failing the job. Workflows follow its rules: every
   action pinned to a commit SHA with a `# vX.Y.Z` comment, `permissions: { }` at the workflow level with per-job
   grants, and `persist-credentials: false` on checkouts. Keep new workflows to the same standard.
+- **Security advisories**: `make advisories` checks the libraries every module ships against GitHub's advisory database
+  and the advisories each library's own project published, which the database, and so Dependabot, can lack. It runs the
+  `com.pambrose.advisories` Gradle plugin, applied to the root project, and needs a logged-in `gh`.
+  `make publish-maven-central` runs it before it publishes, and the `advisories.yml` workflow every Monday. No pull
+  request runs it, since a new advisory would fail them all. In the root build, `advisories { ignore("GHSA-…",
+  "reason") }` leaves out an advisory that doesn't apply, and `repository("group:name", "owner/repository")` names the
+  project of a library the plugin doesn't know, which otherwise fails the check.
 - **Dependabot** (`.github/dependabot.yml`) opens weekly PRs for GitHub Actions (one grouped PR) and Gradle (minor
   and patch grouped, each major on its own), after a 7-day cooldown. It moves an action's SHA and version comment
   together. Its Gradle wrapper bumps don't touch the `gradle-wrapper` entry in `libs.versions.toml` that
