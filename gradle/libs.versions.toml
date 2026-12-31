@@ -17,7 +17,7 @@ versions = "0.67.0"
 # Core libraries
 ktor = "3.6.3"
 serialization = "1.13.0"
-utils = "6.0.0"
+utils = "6.1.0"
 
 # Logging
 logback = "1.6.10"
