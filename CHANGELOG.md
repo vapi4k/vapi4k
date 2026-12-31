@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Upgrade to **Kotlin 2.5.0** (from 2.4.21). The published artifacts carry Kotlin 2.5 metadata, so projects that use
   vapi4k need Kotlin 2.4 or newer (#86)
-- Upgrade to **common-utils 6.0.0** (from 5.1.1), which `vapi4k-utils` exports as an `api` dependency. It is not binary
+- Upgrade to **common-utils 6.2.0** (from 5.1.1), which `vapi4k-utils` exports as an `api` dependency. 6.x is not binary
   compatible with 5.x, so code compiled against 5.x must be recompiled. `json-utils` drops only its `JsonElementUtils`
   object, and `parseJson()` errors no longer quote the input (#90)
 - Bump dependencies: Ktor `3.6.0 → 3.6.3`, kotlinx-serialization `1.11.0 → 1.13.0`, kotlin-logging `8.0.4 → 8.0.7`,

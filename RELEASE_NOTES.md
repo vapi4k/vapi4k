@@ -11,8 +11,8 @@ Notes collected for the next release. Fold them into its release notes when prep
 - Ktor `3.6.0 → 3.6.3`
 - kotlinx-serialization `1.11.0 → 1.13.0`. `vapi4k-utils` exports it as an `api` dependency. 1.12.0 began wrapping
   exceptions thrown by serializers, and 1.13.0 reverted that, so exceptions reach your code as they did with 1.11.0.
-- common-utils `5.1.1 → 6.0.0`, a [major release](https://github.com/pambrose/common-utils/releases/tag/6.0.0).
-  `vapi4k-utils` exports its `json-utils` as an `api` dependency, so your build gets 6.0.0 too. It is not binary
+- common-utils `5.1.1 → 6.2.0`, past a [major release](https://github.com/pambrose/common-utils/releases/tag/6.0.0).
+  `vapi4k-utils` exports its `json-utils` as an `api` dependency, so your build gets 6.2.0 too. 6.x is not binary
   compatible with 5.x: recompile any code, and upgrade any library, that was compiled against common-utils 5.x.
   `json-utils` removes only the `JsonElementUtils` object, and `parseJson()` errors no longer quote the input.
 - kotlin-logging `8.0.4 → 8.0.7`
