@@ -55,14 +55,15 @@ Global compiler opt-ins (configured in root `build.gradle.kts`, no per-file anno
   `buildUponDefaultConfig = true` and carries just the project's deviations from detekt's defaults — it is *not*
   a full copy of the default config. Current deviations:
   - Rules disabled: `MaxLineLength`, `FunctionOnlyReturningConstant`, `UnusedPrivateProperty`, `EmptyFunctionBlock`,
-    `MagicNumber`, `MatchingDeclarationName`, `MemberNameEqualsClassName`, `ForbiddenComment`.
+    `MagicNumber`, `MatchingDeclarationName`, `MemberNameEqualsClassName`, `ForbiddenComment`,
+    `StringShouldBeRawString`.
   - Thresholds raised: `LongMethod` (`allowedLines: 140`), `LongParameterList` (10 params), `TooManyFunctions`
     (raised per-scope limits, excludes test sources).
 
   Where suppression at the call site is a better fit, use `@Suppress("RuleName")` instead of editing the global
   config. Note: detekt 2.x renamed packages from `io.gitlab.arturbosch.detekt.*` to `dev.detekt.gradle.*` and
   reworked the config schema (rule `threshold` → `allowedX`; report `xml` → `checkstyle`, `md` → `markdown`); the
-  pinned `2.0.0-alpha.6` is a pre-release.
+  pinned `2.0.0-alpha.8` is a pre-release.
 - **Kover** is applied to the same publishable subprojects, with the root project aggregating reports via
   `kover(project(...))` dependencies. Run `koverHtmlReport` for local browsing or `koverXmlReport` to produce
   `build/reports/kover/report.xml` (the file uploaded to Codecov in CI).

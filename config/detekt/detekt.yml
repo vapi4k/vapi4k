@@ -48,3 +48,5 @@ style:
     active: false  # intentionally disabled (see CLAUDE.md)
   UnusedPrivateProperty:
     active: false  # intentionally disabled (see CLAUDE.md)
+  StringShouldBeRawString:
+    active: false  # on by default since 2.0.0-alpha.7; the strings it flags use \n, \t and \" on purpose
