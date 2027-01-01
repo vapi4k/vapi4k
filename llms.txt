@@ -2,9 +2,9 @@
 
 > Vapi4k is a Ktor plugin and Kotlin DSL for building voice AI applications with Vapi.ai. It provides type-safe builders for configuring assistants, tools, models, voices, and call workflows.
 
-Vapi4k is a multi-module Kotlin project targeting JVM 17. Version 1.8.2.
+Vapi4k is a multi-module Kotlin project targeting JVM 17. Version 1.9.0.
 
-Key dependency versions: Kotlin 2.4.21, Ktor 3.6.1, Kotlinx Serialization 1.13.0, Exposed 1.6.1, Kotest 6.2.6.
+Key dependency versions: Kotlin 2.5.0, Ktor 3.6.3, Kotlinx Serialization 1.13.0, Exposed 1.6.2, Kotest 6.3.0.
 
 ## Modules
 
@@ -16,7 +16,7 @@ Dependencies: vapi4k-core depends on vapi4k-utils; vapi4k-dbms depends on vapi4k
 
 ## JSON helpers
 
-vapi4k-utils exports common-utils' `json-utils` (5.x) as an `api` dependency. Parse JSON text with `String.parseJson()` and re-encode it with `String.reformatJson()`; `String.toJsonElement()` and `String.toJsonString()` are deprecated, and the generic `T.toJsonElement()` encodes a `String` as a JSON string literal rather than parsing it. `JsonElement` helpers include `keys`, dot-path access such as `stringValue("a.b.c")`, `intValue`, and `longValue`.
+vapi4k-utils exports common-utils' `json-utils` (6.x) as an `api` dependency. Parse JSON text with `String.parseJson()` and re-encode it with `String.reformatJson()`; `String.toJsonElement()` and `String.toJsonString()` are deprecated, and the generic `T.toJsonElement()` encodes a `String` as a JSON string literal rather than parsing it. `JsonElement` helpers include `keys`, dot-path access such as `stringValue("a.b.c")`, `intValue`, and `longValue`.
 
 ## Features
 
@@ -34,9 +34,9 @@ Published to Maven Central under group `com.vapi4k`. Artifacts: `vapi4k-core`, `
 
 ```
 dependencies {
-  implementation("com.vapi4k:vapi4k-core:1.8.2")
+  implementation("com.vapi4k:vapi4k-core:1.9.0")
   // Optional: database persistence
-  implementation("com.vapi4k:vapi4k-dbms:1.8.2")
+  implementation("com.vapi4k:vapi4k-dbms:1.9.0")
 }
 ```
 
@@ -48,6 +48,7 @@ dependencies {
 - Coverage uploaded to [Codecov](https://codecov.io/gh/vapi4k/vapi4k) from CI on every push and PR
 - GitHub Actions workflows audited by [zizmor](https://docs.zizmor.sh) in CI and with `make zizmor`; every action is pinned to a commit SHA
 - Dependabot proposes weekly updates for the GitHub Actions and the Gradle dependencies
+- Shipped libraries checked against GitHub's advisory database and each library's own published advisories with `make advisories`, before every Maven Central release and weekly in CI
 
 ## Links
 
