@@ -4,13 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.9.0] - 2026-12-31
 
 ### Added
 
 - `make advisories` checks the libraries vapi4k ships against GitHub's advisory database and the security advisories in
   each library's own GitHub repository, which the database can lack. It runs the `com.pambrose.advisories` 1.3.0 Gradle
-  plugin. `make publish-maven-central` runs it before it publishes, and a new Advisories workflow every Monday
+  plugin. `make publish-maven-central` runs it before it publishes, and a new Advisories workflow every Monday (#93)
 
 ### Changed
 
@@ -24,24 +24,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `42.7.14 → 42.7.15`, Flyway `13.10.0 → 13.15.0`, Kotest `6.2.5 → 6.3.0`, Testcontainers `1.21.4 → 2.0.5`
 - Micrometer is an `api` dependency, so consumers now get `micrometer-core` 1.18.1, one minor version ahead of the
   1.17.2 that Ktor 3.6.3's `ktor-server-metrics-micrometer` is built against (#82, #90)
-- PostgreSQL JDBC 42.7.15, which `vapi4k-dbms` ships as a runtime dependency, is a security release. It fixes SQL
-  injection through JDBC escapes and simple query mode, connections that fell back to no TLS or skipped certificate
-  checks, and denial of service from a hostile server; every fix affects 42.7.14 (#85)
-- Bump build tooling: Gradle `9.8.1 → 9.9.4`, Dokka `2.2.0 → 2.3.1`, kotlinter `5.7.0 → 6.0.0`, ben-manes versions
-  plugin `0.66.0 → 0.67.0`
+- Bump build tooling: Gradle `9.8.1 → 9.9.4`, Dokka `2.2.0 → 2.3.1`, kotlinter `5.7.0 → 6.0.0`, detekt
+  `2.0.0-alpha.6 → 2.0.0-alpha.8`, ben-manes versions plugin `0.66.0 → 0.67.0`
+- Disable detekt's `StringShouldBeRawString` rule, on by default since `2.0.0-alpha.7`: the strings it flags use `\n`,
+  `\t` and `\"` on purpose (#92)
 - Apply the `org.jmailen.kotlinter` plugin directly, with its reporters set in the root build, instead of through the
   `com.pambrose.kotlinter` convention plugin (#90)
 - Move the `vapi4k-dbms` tests to Testcontainers 2: the `org.testcontainers:testcontainers-postgresql` artifact
   replaces `org.testcontainers:postgresql`, and `PostgreSQLContainer` moves to `org.testcontainers.postgresql`. The
   build no longer sets `DOCKER_API_VERSION` and `-Dapi.version=1.44` for Docker Desktop, because Testcontainers 2 tries
   Docker API 1.44 before falling back to 1.32 (#69)
-- Upgrade the workflows' actions: setup-java v6.3.0, setup-gradle v6.4.1, upload-artifact v7.0.2,
-  download-artifact v8.0.2, zizmor-action v0.9.2 (#65, #66, #70, #73, #81, #84). setup-java v6.3.0 no longer registers
-  the Java problem matcher by default, so the test job no longer adds compiler annotations to pull requests
+- Upgrade the workflows' actions: setup-java v6.3.0, setup-gradle v6.5.0, upload-artifact v7.0.2,
+  download-artifact v8.0.2, upload-pages-artifact v5.0.1, codecov-action v7.2.0, zizmor-action v0.9.2 (#65, #66, #70,
+  #73, #81, #84, #94). setup-java v6.3.0 no longer registers the Java problem matcher by default, so the test job no
+  longer adds compiler annotations to pull requests
 - `make publish-snapshot` and `make publish-maven-central` read the Maven Central user token from the macOS keychain
   entries `maven-central-username` and `maven-central-password` (account `maven-central`), and pass it only to the
   publishing command, so it no longer needs to sit in `~/.gradle/gradle.properties`. A new `_check-maven-central-env`
   check stops both targets, naming the entry, when either is missing or empty
+
+### Fixed
+
+- `RequestContext.toString()` and `ResponseContext.toString()` printed each other's label, and `RequestContext` printed
+  its request under `Response:`. Each now names itself, and the request prints under `Request:`
+
+### Security
+
+- Upgrade PostgreSQL JDBC, which `vapi4k-dbms` ships as a runtime dependency, to the 42.7.15 security release. It
+  fixes SQL injection through JDBC escapes and simple query mode, connections that fell back to no TLS or skipped
+  certificate checks, and denial of service from a hostile server; every fix affects 42.7.14 (#85)
+- Upgrade setup-gradle to v6.4.1 or later, a security release for
+  [GHSA-chpw-2mqm-95cc](https://github.com/gradle/actions/security/advisories/GHSA-chpw-2mqm-95cc) in the dependency
+  graph's `download-and-submit` mode. The workflows don't submit a dependency graph, so they were not exposed (#70)
 
 ## [1.8.2] - 2026-10-13
 
@@ -397,6 +411,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Prometheus metrics integration
 - Maven Central publishing
 
+[1.9.0]: https://github.com/vapi4k/vapi4k/compare/1.8.2...1.9.0
 [1.8.2]: https://github.com/vapi4k/vapi4k/compare/1.8.1...1.8.2
 [1.8.1]: https://github.com/vapi4k/vapi4k/compare/1.8.0...1.8.1
 [1.8.0]: https://github.com/vapi4k/vapi4k/compare/1.7.0...1.8.0
